@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+
+{% block title %}Контакты - Мой Сайт{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="text-center mb-5">
+        <h1 class="display-4 fw-bold mb-3">Свяжитесь с нами</h1>
+        <p class="lead text-muted">Мы всегда рады ответить на ваши вопросы</p>
+    </div>
+    
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            <div class="row g-4 mb-5">
+                {% for contact in contacts %}
+                <div class="col-md-4">
+                    <div class="card h-100 shadow-sm text-center">
+                        <div class="card-body">
+                            <i class="bi {{ contact.icon }} display-4 text-{{ contact.color }} mb-3"></i>
+                            <h5 class="card-title">{{ contact.title }}</h5>
+                            <p class="card-text text-muted mb-0">{{ contact.info|linebreaks }}</p>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            
+            <div class="card shadow-sm">
+                <div class="card-body p-4">
+                    <h3 class="card-title mb-4">Отправить сообщение</h3>
+                    <form method="post">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <label for="name" class="form-label">Ваше имя</label>
+                            <input type="text" class="form-control" id="name" name="name" placeholder="Введите ваше имя" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Email</label>
+                            <input type="email" class="form-control" id="email" name="email" placeholder="your@email.com" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="subject" class="form-label">Тема</label>
+                            <input type="text" class="form-control" id="subject" name="subject" placeholder="Тема сообщения" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="message" class="form-label">Сообщение</label>
+                            <textarea class="form-control" id="message" name="message" rows="5" placeholder="Ваше сообщение" required></textarea>
+                        </div>
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="bi bi-send me-2"></i>Отправить сообщение
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="card shadow-sm mt-4">
+                <div class="card-body p-0">
+                    <div class="bg-light p-5 text-center">
+                        <i class="bi bi-map display-1 text-muted"></i>
+                        <p class="text-muted mt-3 mb-0">Здесь может быть карта</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

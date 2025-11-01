@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block title %}Услуги - Мой Сайт{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="text-center mb-5">
+        <h1 class="display-4 fw-bold mb-3">Наши услуги</h1>
+        <p class="lead text-muted">Мы предлагаем широкий спектр услуг для вашего бизнеса</p>
+    </div>
+    
+    <div class="row g-4 mb-5">
+        {% for service in services %}
+        <div class="col-md-6 col-lg-4">
+            {% include 'includes/card.html' with icon=service.icon icon_color=service.color title=service.title text=service.text items=service.items %}
+        </div>
+        {% endfor %}
+    </div>
+    
+    <div class="text-center">
+        <h3 class="mb-4">Заинтересованы в наших услугах?</h3>
+        <a href="{% url 'main:contact' %}" class="btn btn-primary btn-lg">Связаться с нами</a>
+    </div>
+</div>
+{% endblock %}

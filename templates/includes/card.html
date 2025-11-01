@@ -1,0 +1,22 @@
+{% comment %}
+Использование: {% include 'includes/card.html' with icon='bi-code-slash' icon_color='primary' title='Заголовок' text='Текст карточки' items=items_list %}
+{% endcomment %}
+<div class="card h-100 shadow-sm">
+    <div class="card-body {% if center %}text-center{% endif %}">
+        {% if icon %}
+        <div class="text-center mb-3">
+            <i class="bi {{ icon }} display-4 text-{{ icon_color|default:'primary' }}"></i>
+        </div>
+        {% endif %}
+        <h5 class="card-title {% if center %}text-center{% endif %}">{{ title }}</h5>
+        {% if text %}<p class="card-text">{{ text }}</p>{% endif %}
+        {% if items %}
+        <ul class="list-unstyled mb-0">
+            {% for item in items %}
+            <li><i class="bi bi-check text-success me-2"></i>{{ item }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+    </div>
+</div>
+

@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block title %}Главная - Мой Сайт{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row align-items-center mb-5">
+        <div class="col-lg-6">
+            <h1 class="display-4 fw-bold mb-4">Добро пожаловать на наш сайт</h1>
+            <p class="lead mb-4">Мы предлагаем лучшие решения для вашего бизнеса с использованием современных технологий и инновационных подходов.</p>
+            <a href="{% url 'main:contact' %}" class="btn btn-primary btn-lg">Связаться с нами</a>
+        </div>
+        <div class="col-lg-6">
+            <div class="bg-primary bg-opacity-10 rounded p-5 text-center">
+                <i class="bi bi-building display-1 text-primary"></i>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row g-4 mb-5">
+        {% for feature in features %}
+        <div class="col-md-4">
+            {% include 'includes/card.html' with icon=feature.icon icon_color=feature.color title=feature.title text=feature.text center=True %}
+        </div>
+        {% endfor %}
+    </div>
+    
+    <div class="bg-light rounded p-5 text-center">
+        <h2 class="mb-3">Готовы начать?</h2>
+        <p class="lead mb-4">Свяжитесь с нами сегодня и узнайте, как мы можем помочь вашему бизнесу.</p>
+        <a href="{% url 'main:services' %}" class="btn btn-outline-primary me-2">Наши услуги</a>
+        <a href="{% url 'main:contact' %}" class="btn btn-primary">Связаться</a>
+    </div>
+</div>
+{% endblock %}
